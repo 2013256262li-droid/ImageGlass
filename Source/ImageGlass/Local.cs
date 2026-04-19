@@ -855,6 +855,13 @@ public class Local
         _ = Config.SetFromJson(dict, nameof(Config.ShowWelcomeImage));
         _ = Config.SetFromJson(dict, nameof(Config.ShouldOpenLastSeenImage));
 
+        // Recent files
+        _ = Config.SetFromJson(dict, nameof(Config.EnableRecentFiles));
+        _ = Config.SetFromJson(dict, nameof(Config.MaxRecentFiles));
+        Config.RecentFilesManager.IsEnabled = Config.EnableRecentFiles;
+        Config.RecentFilesManager.MaxItems = Config.MaxRecentFiles;
+        Local.FrmMain.LoadRecentFiles();
+
         if (Config.SetFromJson(dict, nameof(Config.EnableRealTimeFileUpdate)).Done)
         {
             Local.FrmMain.IG_SetRealTimeFileUpdate(Config.EnableRealTimeFileUpdate);

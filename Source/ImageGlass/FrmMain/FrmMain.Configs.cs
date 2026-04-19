@@ -650,6 +650,7 @@ public partial class FrmMain
         MnuFile.Text = lang[$"{Name}.{nameof(MnuFile)}"];
 
         MnuOpenFile.Text = lang[$"{Name}.{nameof(MnuOpenFile)}"];
+        MnuRecentFiles.Text = lang[$"{Name}.{nameof(MnuRecentFiles)}"];
         MnuPasteImage.Text = lang[$"{Name}.{nameof(MnuPasteImage)}"];
         MnuNewWindow.Text = lang[$"{Name}.{nameof(MnuNewWindow)}"];
         MnuSave.Text = lang[$"{Name}.{nameof(MnuSave)}"];
@@ -1449,7 +1450,7 @@ public partial class FrmMain
 
         if (File.Exists(item.FilePath))
         {
-            _ = Local.PrepareLoading(item.FilePath);
+            PrepareLoading(item.FilePath, true);
         }
         else
         {

@@ -217,6 +217,21 @@
         </div>
       </section>
 
+      <!-- General > Recent files -->
+      <section>
+        <header lang-text="FrmSettings._RecentFiles">[Recent files]</header>
+        <div class="mb-2">
+          <label class="ig-checkbox">
+            <input type="checkbox" name="EnableRecentFiles" />
+            <div lang-text="FrmSettings._EnableRecentFiles">[EnableRecentFiles]</div>
+          </label>
+        </div>
+        <div class="mt-4 mb-3">
+          <div class="mb-1" lang-text="FrmSettings._MaxRecentFiles">[MaxRecentFiles]</div>
+          <input type="number" name="MaxRecentFiles" required min="1" max="100" placeholder="20" title="1 ≤ x ≤ 100" />
+        </div>
+      </section>
+
       <!-- General > Others -->
       <section>
         <header lang-text="FrmSettings._Others">[Others]</header>
