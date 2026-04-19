@@ -152,6 +152,9 @@ public partial class FrmMain
             });
         }
 
+        // Show recent files panel after unloading
+        UpdateRecentFilesPanelVisibility();
+
         // Collect system garbage
         Local.GcCollect();
     }

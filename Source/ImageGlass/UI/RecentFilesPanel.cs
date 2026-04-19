@@ -258,13 +258,13 @@ public partial class RecentFilesPanel : UserControl
 
     private void BtnOpenSettings_Click(object sender, EventArgs e)
     {
-        Local.FrmMain?.IG_OpenSettings();
+        ImageGlass.Local.FrmMain?.IG_OpenSettings();
     }
 
 
     private void LnkOpenFile_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
     {
-        Local.FrmMain?.IG_OpenFile();
+        ImageGlass.Local.FrmMain?.IG_OpenFile();
     }
 
 
