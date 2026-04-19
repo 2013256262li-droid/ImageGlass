@@ -1508,14 +1508,14 @@ public partial class FrmMain
 
     /// <summary>
     /// Updates the visibility of the recent files panel.
-    /// Shows the panel when there are no images loaded, hides it otherwise.
+    /// Shows the panel when there are no images being displayed, hides it otherwise.
     /// </summary>
     public void UpdateRecentFilesPanelVisibility()
     {
         if (PnlRecentFiles == null) return;
 
-        var hasImages = Local.Images.Length > 0 || Local.CurrentIndex >= 0;
-        var showPanel = !hasImages && Config.EnableRecentFiles;
+        var hasVisibleImage = Local.CurrentIndex >= 0;
+        var showPanel = !hasVisibleImage && Config.EnableRecentFiles;
 
         PnlRecentFiles.Visible = showPanel;
     }
