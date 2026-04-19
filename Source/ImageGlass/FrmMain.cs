@@ -390,6 +390,9 @@ public partial class FrmMain : ThemedForm
         var pathType = BHelper.CheckPath(path);
         if (pathType == PathType.Unknown) return;
 
+        // Hide the recent files panel when loading images
+        UpdateRecentFilesPanelVisibility();
+
         // dispose the foreground shell if requested
         if (disposeForegroundShell) Program.ForegroundShell = null;
 
