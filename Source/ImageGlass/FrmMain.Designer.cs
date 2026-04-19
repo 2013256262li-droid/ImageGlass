@@ -160,6 +160,7 @@ namespace ImageGlass
             toolStripMenuItem9 = new ToolStripSeparator();
             MnuExit = new ToolStripMenuItem();
             PicMain = new Viewer.ViewerCanvas();
+            PnlRecentFiles = new UI.RecentFilesPanel();
             Gallery = new Gallery.ImageGallery();
             MnuContext = new UI.ModernMenu(components);
             itemToPreserveTheSpaceToolStripMenuItem = new ToolStripMenuItem();
@@ -1153,6 +1154,16 @@ namespace ImageGlass
             PicMain.MouseDoubleClick += PicMain_MouseDoubleClick;
             PicMain.MouseWheel += PicMain_MouseWheel;
             // 
+            // PnlRecentFiles
+            // 
+            PnlRecentFiles.Dock = DockStyle.Fill;
+            PnlRecentFiles.Location = new Point(0, 0);
+            PnlRecentFiles.Margin = new Padding(0);
+            PnlRecentFiles.Name = "PnlRecentFiles";
+            PnlRecentFiles.Size = new Size(898, 310);
+            PnlRecentFiles.TabIndex = 3;
+            PnlRecentFiles.Visible = false;
+            // 
             // Gallery
             // 
             Gallery.BackColor = Color.FromArgb(255, 192, 192);
@@ -1235,6 +1246,7 @@ namespace ImageGlass
             BackgroundImageLayout = ImageLayout.None;
             ClientSize = new Size(898, 510);
             Controls.Add(Toolbar);
+            Controls.Add(PnlRecentFiles);
             Controls.Add(PicMain);
             Controls.Add(Gallery);
             DoubleBuffered = true;
@@ -1371,6 +1383,7 @@ namespace ImageGlass
         public ToolStripMenuItem MnuPanToTop;
         public ToolStripMenuItem MnuPanToBottom;
         public Viewer.ViewerCanvas PicMain;
+        public UI.RecentFilesPanel PnlRecentFiles;
         public UI.ModernToolbar Toolbar;
         public Gallery.ImageGallery Gallery;
         public UI.ModernMenu MnuMain;

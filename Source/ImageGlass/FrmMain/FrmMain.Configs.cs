@@ -349,6 +349,9 @@ public partial class FrmMain
 
         Local.ImageTransform.Changed += ImageTransform_Changed;
         Application.ApplicationExit += Application_ApplicationExit;
+
+        // Initialize recent files panel
+        InitializeRecentFilesPanel();
     }
 
 
@@ -1485,6 +1488,51 @@ public partial class FrmMain
         Config.RecentFilesManager.ClearAll();
         LoadRecentFiles();
         _ = Config.WriteAsync();
+    }
+
+
+    /// <summary>
+    /// Initializes the recent files panel.
+    /// </summary>
+    private void InitializeRecentFilesPanel()
+    {
+        if (PnlRecentFiles == null) return;
+
+        PnlRecentFiles.FileClicked += PnlRecentFiles_FileClicked;
+        PnlRecentFiles.ListChanged += PnlRecentFiles_ListChanged;
+        PnlRecentFiles.Initialize();
+
+        UpdateRecentFilesPanelVisibility();
+    }
+
+
+    /// <summary>
+    /// Updates the visibility of the recent files panel.
+    /// Shows the panel when there are no images loaded, hides it otherwise.
+    /// </summary>
+    public void UpdateRecentFilesPanelVisibility()
+    {
+        if (PnlRecentFiles == null) return;
+
+        var hasImages = Local.Images.Length > 0 || Local.CurrentIndex >= 0;
+        var showPanel = !hasImages && Config.EnableRecentFiles;
+
+        PnlRecentFiles.Visible = showPanel;
+    }
+
+
+    private void PnlRecentFiles_FileClicked(object? sender, string filePath)
+    {
+        if (File.Exists(filePath))
+        {
+            PrepareLoading(filePath, true);
+        }
+    }
+
+
+    private void PnlRecentFiles_ListChanged(object? sender, EventArgs e)
+    {
+        LoadRecentFiles();
     }
 
 
