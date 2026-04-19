@@ -400,6 +400,13 @@ public partial class FrmMain : ThemedForm
         }
         else
         {
+            if (Config.EnableRecentFiles)
+            {
+                Config.RecentFilesManager.AddFile(path);
+                LoadRecentFiles();
+                _ = Config.WriteAsync();
+            }
+
             // load the current image
             BHelper.RunAsThread(() => _ = ViewNextCancellableAsync(0, filePath: path));
 
