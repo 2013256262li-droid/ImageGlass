@@ -861,6 +861,7 @@ public class Local
         Config.RecentFilesManager.IsEnabled = Config.EnableRecentFiles;
         Config.RecentFilesManager.MaxItems = Config.MaxRecentFiles;
         Local.FrmMain.LoadRecentFiles();
+        Local.FrmMain.UpdateRecentFilesPanelVisibility();
 
         if (Config.SetFromJson(dict, nameof(Config.EnableRealTimeFileUpdate)).Done)
         {

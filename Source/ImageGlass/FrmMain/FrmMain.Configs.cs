@@ -1512,12 +1512,21 @@ public partial class FrmMain
     /// </summary>
     public void UpdateRecentFilesPanelVisibility()
     {
-        if (PnlRecentFiles == null) return;
+        if (PnlRecentFiles == null || PicMain == null) return;
 
         var hasVisibleImage = Local.CurrentIndex >= 0;
         var showPanel = !hasVisibleImage && Config.EnableRecentFiles;
 
-        PnlRecentFiles.Visible = showPanel;
+        if (showPanel)
+        {
+            PnlRecentFiles.Visible = true;
+            PnlRecentFiles.BringToFront();
+        }
+        else
+        {
+            PnlRecentFiles.Visible = false;
+            PicMain.BringToFront();
+        }
     }
 
 
