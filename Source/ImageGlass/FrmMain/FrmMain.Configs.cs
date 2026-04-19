@@ -21,6 +21,7 @@ using Cysharp.Text;
 using ImageGlass.Base;
 using ImageGlass.Base.Actions;
 using ImageGlass.Base.PhotoBox;
+using ImageGlass.Base.RecentFiles;
 using ImageGlass.Base.WinApi;
 using ImageGlass.Settings;
 using ImageGlass.UI;
@@ -320,6 +321,7 @@ public partial class FrmMain
     {
         // load menu
         LoadExternalTools();
+        LoadRecentFiles();
         CurrentMenuHotkeys = Config.GetAllHotkeys(CurrentMenuHotkeys);
 
 
@@ -1347,6 +1349,141 @@ public partial class FrmMain
             Config.MouseWheelActions.Add(MouseWheelEvent.ShiftAndScroll, MouseWheelAction.PanHorizontally);
             Config.MouseWheelActions.Add(MouseWheelEvent.AltAndScroll, MouseWheelAction.BrowseImages);
         }
+    }
+
+
+    /// <summary>
+    /// Loads recent files to MnuRecentFiles.
+    /// </summary>
+    public void LoadRecentFiles()
+    {
+        MnuRecentFiles.DropDownItems.Clear();
+
+        if (!Config.EnableRecentFiles || Config.RecentFilesManager.Items.Count == 0)
+        {
+            MnuRecentFiles.Enabled = false;
+            return;
+        }
+
+        MnuRecentFiles.Enabled = true;
+
+        var newMenuIconHeight = this.ScaleToDpi(Const.MENU_ICON_HEIGHT);
+        var pinnedItems = Config.RecentFilesManager.Items.Where(i => i.IsPinned).ToList();
+        var unpinnedItems = Config.RecentFilesManager.Items.Where(i => !i.IsPinned).ToList();
+
+        foreach (var item in pinnedItems)
+        {
+            var mnu = CreateRecentFileMenuItem(item, newMenuIconHeight);
+            MnuRecentFiles.DropDownItems.Add(mnu);
+        }
+
+        if (pinnedItems.Count > 0 && unpinnedItems.Count > 0)
+        {
+            MnuRecentFiles.DropDownItems.Add(new ToolStripSeparator());
+        }
+
+        foreach (var item in unpinnedItems)
+        {
+            var mnu = CreateRecentFileMenuItem(item, newMenuIconHeight);
+            MnuRecentFiles.DropDownItems.Add(mnu);
+        }
+
+        if (Config.RecentFilesManager.Items.Count > 0)
+        {
+            MnuRecentFiles.DropDownItems.Add(new ToolStripSeparator());
+
+            var mnuClearUnpinned = new ToolStripMenuItem()
+            {
+                Name = "MnuClearUnpinnedRecentFiles",
+                Text = Config.Language.TryGetValue($"{Name}.MnuClearUnpinnedRecentFiles", out var text) ? text : "[Clear unpinned]",
+                ImageScaling = ToolStripItemImageScaling.None,
+            };
+            mnuClearUnpinned.Click += MnuClearUnpinnedRecentFiles_Click;
+            MnuRecentFiles.DropDownItems.Add(mnuClearUnpinned);
+
+            var mnuClear = new ToolStripMenuItem()
+            {
+                Name = "MnuClearRecentFiles",
+                Text = Config.Language.TryGetValue($"{Name}.MnuClearRecentFiles", out var text) ? text : "[Clear all]",
+                ImageScaling = ToolStripItemImageScaling.None,
+            };
+            mnuClear.Click += MnuClearRecentFiles_Click;
+            MnuRecentFiles.DropDownItems.Add(mnuClear);
+        }
+    }
+
+
+    private ToolStripMenuItem CreateRecentFileMenuItem(RecentFileItem item, int iconHeight)
+    {
+        var prefix = item.IsPinned ? "📌 " : "";
+        var mnu = new ToolStripMenuItem()
+        {
+            Name = $"MnuRecentFile_{item.FilePath.GetHashCode()}",
+            Text = $"{prefix}{item.FileName}",
+            ToolTipText = item.FilePath,
+            Tag = item,
+            ImageScaling = ToolStripItemImageScaling.None,
+        };
+
+        mnu.Click += MnuRecentFile_Click;
+
+        var pinItem = new ToolStripMenuItem()
+        {
+            Name = $"MnuRecentFilePin_{item.FilePath.GetHashCode()}",
+            Text = item.IsPinned
+                ? (Config.Language.TryGetValue($"{Name}.MnuUnpinRecentFile", out var text) ? text : "Unpin")
+                : (Config.Language.TryGetValue($"{Name}.MnuPinRecentFile", out var text) ? text : "Pin"),
+            Tag = item,
+        };
+        pinItem.Click += MnuRecentFilePin_Click;
+        mnu.DropDownItems.Add(pinItem);
+
+        return mnu;
+    }
+
+
+    private void MnuRecentFile_Click(object? sender, EventArgs e)
+    {
+        if (sender is not ToolStripMenuItem mnu) return;
+        if (mnu.Tag is not RecentFileItem item) return;
+
+        if (File.Exists(item.FilePath))
+        {
+            _ = Local.PrepareLoading(item.FilePath);
+        }
+        else
+        {
+            Config.RecentFilesManager.RemoveFile(item.FilePath);
+            LoadRecentFiles();
+            _ = Config.WriteAsync();
+        }
+    }
+
+
+    private void MnuRecentFilePin_Click(object? sender, EventArgs e)
+    {
+        if (sender is not ToolStripMenuItem mnu) return;
+        if (mnu.Tag is not RecentFileItem item) return;
+
+        Config.RecentFilesManager.TogglePin(item.FilePath);
+        LoadRecentFiles();
+        _ = Config.WriteAsync();
+    }
+
+
+    private void MnuClearUnpinnedRecentFiles_Click(object? sender, EventArgs e)
+    {
+        Config.RecentFilesManager.ClearUnpinned();
+        LoadRecentFiles();
+        _ = Config.WriteAsync();
+    }
+
+
+    private void MnuClearRecentFiles_Click(object? sender, EventArgs e)
+    {
+        Config.RecentFilesManager.ClearAll();
+        LoadRecentFiles();
+        _ = Config.WriteAsync();
     }
 
 

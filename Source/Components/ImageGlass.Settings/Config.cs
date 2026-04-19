@@ -23,6 +23,7 @@ using ImageGlass.Base;
 using ImageGlass.Base.Actions;
 using ImageGlass.Base.PhotoBox;
 using ImageGlass.Base.Photoing.Codecs;
+using ImageGlass.Base.RecentFiles;
 using ImageGlass.Base.WinApi;
 using ImageGlass.UI;
 using Microsoft.Extensions.Configuration;
@@ -44,6 +45,11 @@ public static class Config
     private static CancellationTokenSource _requestUpdatingColorModeCancelToken = new();
     private static bool _isDarkMode = WinColorsApi.IsDarkMode;
     private static float Version = 9;
+
+    /// <summary>
+    /// The recent files manager.
+    /// </summary>
+    public static RecentFilesManager RecentFilesManager { get; } = new();
 
 
     /// <summary>
@@ -345,6 +351,11 @@ public static class Config
     /// </summary>
     public static bool EnableDebug { get; set; } = false;
 
+    /// <summary>
+    /// Enables / Disables the recent files feature.
+    /// </summary>
+    public static bool EnableRecentFiles { get; set; } = true;
+
     #endregion // Boolean items
 
 
@@ -491,6 +502,11 @@ public static class Config
     /// </summary>
     public static int EmbeddedThumbnailMinHeight { get; set; } = 0;
 
+    /// <summary>
+    /// Gets, sets the maximum number of recent files to keep.
+    /// </summary>
+    public static int MaxRecentFiles { get; set; } = 20;
+
     #endregion // Number items
 
 
@@ -525,6 +541,11 @@ public static class Config
     /// Gets, sets the theme name for light mode.
     /// </summary>
     public static string LightTheme { get; set; } = "Kobe-Light";
+
+    /// <summary>
+    /// Gets, sets the JSON string of recent files.
+    /// </summary>
+    public static string RecentFilesJson { get; set; } = "[]";
 
     #endregion
 
@@ -745,6 +766,7 @@ public static class Config
         ShouldAutoOpenNewAddedImage = items.GetValueEx(nameof(ShouldAutoOpenNewAddedImage), ShouldAutoOpenNewAddedImage);
         UseWebview2ForSvg = items.GetValueEx(nameof(UseWebview2ForSvg), UseWebview2ForSvg);
         EnableDebug = items.GetValueEx(nameof(EnableDebug), EnableDebug);
+        EnableRecentFiles = items.GetValueEx(nameof(EnableRecentFiles), EnableRecentFiles);
 
         HideToolbarInFullscreen = items.GetValueEx(nameof(HideToolbarInFullscreen), HideToolbarInFullscreen);
         HideGalleryInFullscreen = items.GetValueEx(nameof(HideGalleryInFullscreen), HideGalleryInFullscreen);
@@ -808,6 +830,7 @@ public static class Config
         InAppMessageDuration = items.GetValueEx(nameof(InAppMessageDuration), InAppMessageDuration);
         EmbeddedThumbnailMinWidth = items.GetValueEx(nameof(EmbeddedThumbnailMinWidth), EmbeddedThumbnailMinWidth);
         EmbeddedThumbnailMinHeight = items.GetValueEx(nameof(EmbeddedThumbnailMinHeight), EmbeddedThumbnailMinHeight);
+        MaxRecentFiles = items.GetValueEx(nameof(MaxRecentFiles), MaxRecentFiles);
 
         #endregion
 
@@ -839,6 +862,7 @@ public static class Config
         LastOpenedSetting = items.GetValueEx(nameof(LastOpenedSetting), LastOpenedSetting);
         DarkTheme = items.GetValueEx(nameof(DarkTheme), DarkTheme);
         LightTheme = items.GetValueEx(nameof(LightTheme), LightTheme);
+        RecentFilesJson = items.GetValueEx(nameof(RecentFilesJson), RecentFilesJson);
 
         #endregion
 
@@ -1022,6 +1046,15 @@ public static class Config
 
         #endregion
 
+        #region Recent files
+        RecentFilesManager.IsEnabled = EnableRecentFiles;
+        RecentFilesManager.MaxItems = MaxRecentFiles;
+        if (!string.IsNullOrEmpty(RecentFilesJson))
+        {
+            RecentFilesManager.LoadFromJson(RecentFilesJson);
+        }
+        #endregion
+
         #endregion // Other types items
 
 
@@ -1118,6 +1151,7 @@ public static class Config
         _ = settings.TryAdd(nameof(ShouldAutoOpenNewAddedImage), ShouldAutoOpenNewAddedImage);
         _ = settings.TryAdd(nameof(UseWebview2ForSvg), UseWebview2ForSvg);
         _ = settings.TryAdd(nameof(EnableDebug), EnableDebug);
+        _ = settings.TryAdd(nameof(EnableRecentFiles), EnableRecentFiles);
 
         _ = settings.TryAdd(nameof(HideToolbarInFullscreen), HideToolbarInFullscreen);
         _ = settings.TryAdd(nameof(HideGalleryInFullscreen), HideGalleryInFullscreen);
@@ -1159,6 +1193,7 @@ public static class Config
         _ = settings.TryAdd(nameof(InAppMessageDuration), InAppMessageDuration);
         _ = settings.TryAdd(nameof(EmbeddedThumbnailMinWidth), EmbeddedThumbnailMinWidth);
         _ = settings.TryAdd(nameof(EmbeddedThumbnailMinHeight), EmbeddedThumbnailMinHeight);
+        _ = settings.TryAdd(nameof(MaxRecentFiles), MaxRecentFiles);
 
         #endregion
 
@@ -1186,6 +1221,7 @@ public static class Config
         _ = settings.TryAdd(nameof(LastOpenedSetting), LastOpenedSetting);
         _ = settings.TryAdd(nameof(DarkTheme), DarkTheme);
         _ = settings.TryAdd(nameof(LightTheme), LightTheme);
+        _ = settings.TryAdd(nameof(RecentFilesJson), RecentFilesManager.SaveToJson());
 
         #endregion
 

@@ -36,6 +36,8 @@ namespace ImageGlass
             MnuMain = new UI.ModernMenu(components);
             MnuFile = new ToolStripMenuItem();
             MnuOpenFile = new ToolStripMenuItem();
+            MnuRecentFiles = new ToolStripMenuItem();
+            toolStripMenuItemRecentFilesSeparator = new ToolStripSeparator();
             MnuNewWindow = new ToolStripMenuItem();
             MnuSave = new ToolStripMenuItem();
             MnuSaveAs = new ToolStripMenuItem();
@@ -206,7 +208,7 @@ namespace ImageGlass
             // 
             // MnuFile
             // 
-            MnuFile.DropDownItems.AddRange(new ToolStripItem[] { MnuOpenFile, MnuNewWindow, MnuSave, MnuSaveAs, toolStripMenuItem10, MnuOpenWith, MnuEdit, MnuPrint, MnuShare, toolStripMenuItem12, MnuRefresh, MnuReload, MnuReloadImageList, MnuUnload });
+            MnuFile.DropDownItems.AddRange(new ToolStripItem[] { MnuOpenFile, MnuRecentFiles, toolStripMenuItemRecentFilesSeparator, MnuNewWindow, MnuSave, MnuSaveAs, toolStripMenuItem10, MnuOpenWith, MnuEdit, MnuPrint, MnuShare, toolStripMenuItem12, MnuRefresh, MnuReload, MnuReloadImageList, MnuUnload });
             MnuFile.ImageScaling = ToolStripItemImageScaling.None;
             MnuFile.Name = "MnuFile";
             MnuFile.Size = new Size(198, 40);
@@ -218,6 +220,17 @@ namespace ImageGlass
             MnuOpenFile.Size = new Size(181, 22);
             MnuOpenFile.Text = "[Open file...]";
             MnuOpenFile.Click += MnuOpenFile_Click;
+            // 
+            // MnuRecentFiles
+            // 
+            MnuRecentFiles.Name = "MnuRecentFiles";
+            MnuRecentFiles.Size = new Size(181, 22);
+            MnuRecentFiles.Text = "[Recent files]";
+            // 
+            // toolStripMenuItemRecentFilesSeparator
+            // 
+            toolStripMenuItemRecentFilesSeparator.Name = "toolStripMenuItemRecentFilesSeparator";
+            toolStripMenuItemRecentFilesSeparator.Size = new Size(178, 6);
             // 
             // MnuNewWindow
             // 
@@ -1266,6 +1279,8 @@ namespace ImageGlass
         private ToolStripSeparator toolStripMenuItem8;
         private ToolStripSeparator toolStripMenuItem9;
         public ToolStripMenuItem MnuOpenFile;
+        public ToolStripMenuItem MnuRecentFiles;
+        private ToolStripSeparator toolStripMenuItemRecentFilesSeparator;
         public ToolStripMenuItem MnuPasteImage;
         public ToolStripMenuItem MnuNewWindow;
         public ToolStripMenuItem MnuSave;
